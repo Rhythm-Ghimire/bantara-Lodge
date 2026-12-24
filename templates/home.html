@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="mx-auto flex min-h-[calc(100vh-10rem)] w-full max-w-6xl flex-col justify-between gap-10 px-6 pt-16">
+  <div>
+    <h1 class="max-w-2xl !text-4xl md:!text-7xl">Wake up beside the forest in Chitwan</h1>
+    <p class="mb-8 text-lg">Stay, explore on safari and eat local food.</p>
+    <a class="inline-block rounded bg-emerald-300 px-6 py-3 font-semibold text-green-950" href="{% url 'booking' %}">Book your stay</a>
+  </div>
+
+  <div class="w-full rounded-lg border border-white/20 bg-black/50 p-5 backdrop-blur-sm sm:w-auto sm:self-end">
+    <h2>Plan your visit</h2>
+    <p>See our
+      <a class="text-emerald-300 underline" href="{% url 'rooms' %}">rooms</a> and
+      <a class="text-emerald-300 underline" href="{% url 'safari' %}">safari packages</a>.</p>
+  </div>
+</section>
+{% endblock %}

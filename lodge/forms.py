@@ -1,26 +1,15 @@
 from django import forms
-from django.utils import timezone
-from .data import ROOMS
-from .models import Booking
 
-class BookingForm(forms.ModelForm):
-    room = forms.ChoiceField(choices=[(k, f"{r['name']} (NPR {r['price']}/night)") for k, r in ROOMS.items()])
+class RoomForm(forms.Form):
+    check_in = forms.DateField()
+    check_out = forms.DateField()
     guests = forms.IntegerField(min_value=1)
 
-    class Meta:
-        model = Booking
-        exclude = ["total"]
-        widgets = {"check_in": forms.DateInput(attrs={"type": "date"}),
-                   "check_out": forms.DateInput(attrs={"type": "date"})}
+class SafariForm(forms.Form):
+    date = forms.DateField()
+    people = forms.IntegerField(min_value=1, max_value=20)
 
-    def clean(self):
-        data = super().clean()
-        start, end = data.get("check_in"), data.get("check_out")
-        room, guests = ROOMS.get(data.get("room")), data.get("guests")
-        if start and start < timezone.localdate():
-            self.add_error("check_in", "Choose today or a later date.")
-        if start and end and end <= start:
-            self.add_error("check_out", "Check-out must be after check-in.")
-        if room and guests and guests > room["guests"]:
-            self.add_error("guests", f"This room holds up to {room['guests']} guests.")
-        return data
+class DetailsForm(forms.Form):
+    name = forms.CharField(label="Full name", max_length=100)
+    email = forms.EmailField()
+    phone = forms.CharField(max_length=20)

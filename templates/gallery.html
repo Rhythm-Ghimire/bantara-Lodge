@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}<h1>Gallery</h1>
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{% for n in photos %}
+  <img class="h-56 w-full bg-lime-700 object-cover" src="{% static 'images/' %}{{ n }}.jpg" alt="Lodge photo {{ n }}">
+{% endfor %}</div>{% endblock %}

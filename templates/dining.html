@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h1>Dining</h1>
+<p class="mb-3 text-red-300">{{ error }}</p>
+<form method="post">{% csrf_token %}
+  <div class="mb-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {% for key, d in menu.items %}
+    <div class="card">
+      <img class="mb-3 h-40 w-full rounded object-cover" src="{% static 'images/' %}{{ d.image }}" alt="{{ d.name }}">
+      <h2>{{ d.name }}</h2><p class="mb-3">NPR {{ d.price }}</p>
+      <label>Quantity <input type="number" name="{{ key }}" min="0" max="20" value="0"></label>
+    </div>
+  {% endfor %}
+  </div>
+  <button class="btn">Add food</button>
+</form>
+{% endblock %}

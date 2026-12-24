@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your booking summary</h1>
+{% if cart %}
+  <form method="post" class="card mb-6">{% csrf_token %}
+    {% for item in cart %}
+      <div class="flex justify-between gap-4 border-b border-white/20 py-2">
+        <span>{{ item.text }}</span>
+        <span class="whitespace-nowrap">NPR {{ item.total }}
+          <button class="ml-3 text-red-300" name="remove" value="{{ forloop.counter0 }}">Remove</button></span>
+      </div>
+    {% endfor %}
+    <p class="mt-3 text-xl">Total: NPR {{ total }}</p>
+  </form>
+  <form method="post" class="card max-w-md">{% csrf_token %}
+    <h2>Your details</h2>
+    {{ form.as_p }}
+    <button class="btn">Proceed to payment</button>
+  </form>
+{% else %}
+  <p>Nothing added yet. Choose from <a href="{% url 'rooms' %}">rooms</a>, <a href="{% url 'safari' %}">safari</a> or <a href="{% url 'dining' %}">dining</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Safari packages</h1>
+<p class="mb-3 text-red-300">{{ error }}</p>
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+{% for key, s in safaris.items %}
+  <form method="post" class="card">{% csrf_token %}
+    <h2>{{ s.name }}</h2>
+    <p class="mb-3">{{ s.time }}, NPR {{ s.price }} per person</p>
+    <input type="hidden" name="key" value="{{ key }}">
+    <label>Date <input type="date" name="date" min="{{ today }}" required></label>
+    <label>People <input type="number" name="people" min="1" max="20" value="1" required></label>
+    <button class="btn">Add safari</button>
+  </form>
+{% endfor %}
+</div>
+{% endblock %}

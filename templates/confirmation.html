@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Booking confirmed</h1>
+<div class="card max-w-xl">
+  <p>Thank you, {{ order.name }}. Your reference is BJL-{{ order.id }}.</p>
+  <div class="my-3">{{ order.items|linebreaks }}</div>
+  <p class="text-xl">Total: NPR {{ order.total }}</p>
+</div>
+{% endblock %}

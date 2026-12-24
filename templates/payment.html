@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Payment (demo)</h1>
+<form method="post" class="card max-w-md">{% csrf_token %}
+  <p>{{ details.name }}, {{ details.email }}</p>
+  <p class="my-3 text-xl">Amount: NPR {{ total }}</p>
+  <button class="btn">Pay now (demo)</button>
+  <p class="mt-3">No money will be taken.</p>
+</form>
+{% endblock %}
