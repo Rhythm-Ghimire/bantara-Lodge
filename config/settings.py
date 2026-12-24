@@ -2,7 +2,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "demo-only-change-before-going-live"
 DEBUG = True
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [""]
 INSTALLED_APPS = ["django.contrib.contenttypes", "django.contrib.sessions",
                   "django.contrib.staticfiles", "lodge"]
 MIDDLEWARE = ["django.contrib.sessions.middleware.SessionMiddleware",
